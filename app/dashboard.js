@@ -186,7 +186,13 @@ async function restoreSession() {
       state.session = stored;
       return;
     }
-    if (!state.supabaseReady) throw new Error("Supabase configuration unavailable");
+    if (!state.supabaseReady) {
+      // A missing runtime configuration cannot establish that the session expired.
+      state.session = null;
+      state.data = null;
+      state.lastReadError = "Session verification unavailable";
+      return;
+    }
     const verifiedSession = await SessionSecurity?.verifyStoredSession(stored, {
       refreshSession: async (candidate) => {
         state.session = candidate;
@@ -829,12 +835,15 @@ function renderAuthGate() {
   document.getElementById("appMain").hidden = !authenticated;
   document.getElementById("bottomNav").hidden = !authenticated;
   const demoButton = document.getElementById("demoModeButton");
-  demoButton.hidden = authenticated || state.supabaseReady;
+  const locked = !state.supabaseReady && Boolean(localStorage.getItem(TOKEN_KEY));
+  demoButton.hidden = authenticated || state.supabaseReady || locked;
   if (!authenticated) {
     document.getElementById("loginGateStatus").textContent = !state.authResolved
       ? "Checking saved session..."
       : state.supabaseReady
       ? "Sign in to continue."
+      : locked
+      ? "無法驗證登入。已保留本機資料，請恢復連線後重新載入。"
       : "Supabase is unavailable. Use Demo Preview for low-risk sample data.";
   }
 }

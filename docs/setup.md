@@ -59,7 +59,7 @@ Confirmed deployment decision:
 
 - Repository root: `05_personal-dashboard`.
 - GitHub Pages source: GitHub Actions.
-- Published artifact: `app/`.
+- Published artifact: `pages-output/`, built from `app/` and the release sources under `scripts/`.
 - Workflow file: `.github/workflows/deploy-pages.yml`.
 
 Do not publish service role keys or passwords. The Supabase anon key is acceptable for browser use only when RLS is enabled and the allowlist row exists for Vinson's account.
@@ -75,7 +75,11 @@ GitHub setup:
 5. Run the "Deploy Personal Dashboard PWA" workflow or push changes to `main`.
 6. Open the Pages URL in iPhone Safari and run the PWA test below.
 
-The workflow generates `app/config.json` during deployment from repository secrets before uploading the `app/` artifact. Do not commit `app/config.json`. The config contains only the Supabase project URL and anon key; the login email is entered manually in the app.
+The workflow verifies the checkout, builds the Rust renderer with the pinned toolchain and locked dependencies, then runs `node scripts/build-pages.mjs`. The compatibility entry loads from the root. The service worker switches navigation to `builds/<version>/` only after verifying the complete shell. Leave an active form open until work is saved. On the login screen, clear the fields before selecting the new version.
+
+The workflow writes `pages-output/config.json` from the existing secrets and read-only flag after the build. Keep runtime configuration out of Git and the app-shell cache. If configuration is unavailable, a saved session stays locked until connectivity returns and the user reloads.
+
+For a presentation rollback, use a fresh version in `scripts/build-pages.mjs` and set `rollback=true` to restore the original CSS while retaining the protected dashboard, queue and worker. Verify the new output before pushing through the same Pages workflow. Never clear browser storage to recover pending changes.
 
 Do not use `/docs` as the Pages source for this project. Do not move the files in `app/` to the repository root.
 

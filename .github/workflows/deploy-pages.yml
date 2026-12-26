@@ -56,6 +56,14 @@ jobs:
       - name: Verify application
         run: node scripts/verify.mjs
 
+      - name: Build versioned Pages artifact
+        run: |
+          set -euo pipefail
+          toolchain="$(cat scripts/rust-toolchain-version.txt)"
+          rustup toolchain install "$toolchain" --profile minimal
+          cargo +"$toolchain" build --manifest-path scripts/Cargo.toml --release --offline --locked
+          node scripts/build-pages.mjs
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -101,13 +109,13 @@ jobs:
           }
 
           config.fitnessRecordsV2ReadOnly = process.env.FITNESS_RECORDS_V2_READ_ONLY === "true";
-          fs.writeFileSync("app/config.json", `${JSON.stringify(config, null, 2)}\n`);
+          fs.writeFileSync("pages-output/config.json", `${JSON.stringify(config, null, 2)}\n`);
           NODE
 
       - name: Upload app folder
         uses: actions/upload-pages-artifact@v4
         with:
-          path: app
+          path: pages-output
 
       - name: Deploy to GitHub Pages
         id: deployment

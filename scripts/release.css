@@ -1,0 +1,25 @@
+body.authenticated .app-header {
+  min-height: 72px;
+  padding-block: 12px;
+  gap: 12px;
+}
+body.authenticated .app-header > div:first-child { display: flex; align-items: center; }
+body.authenticated .app-header #pageTitle { font-size: 19px; }
+body.authenticated #homeView.active .panel { border-radius: 16px; }
+body.authenticated #homeView.active :is(.primary-action,.secondary-action) { font-size: 15px; }
+body.authenticated #homeView.active #homeAlerts { grid-row: 5; }
+@media (max-width: 1000px) {
+  body.authenticated #homeView.active #homeAlerts { grid-row: auto; }
+}
+@media (max-width: 600px) {
+  body.authenticated .app-header { min-height: 66px; }
+  body.authenticated .app-header #pageTitle { font-size: 17px; }
+  body.authenticated #homeView.active .panel { border-radius: 14px; }
+}
+@media (max-width: 360px) {
+  body.authenticated .app-header { gap: 6px; padding-inline: 12px; }
+  body.authenticated .app-header > div:first-child { gap: 8px; }
+  body.authenticated .app-header #pageTitle { padding-left: 8px; }
+  body.authenticated .app-header .fitness-wordmark { font-size: 21px; }
+  body.authenticated .app-header .status-pill { padding-inline: 5px; }
+}
