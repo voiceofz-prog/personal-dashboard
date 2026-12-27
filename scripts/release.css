@@ -120,8 +120,8 @@ body.authenticated:has(#homeView.active) .learning-map-clamp {
   #englishView.active .learning-map-copy { max-width: 76ch; }
 }
 @media (min-width: 1001px) {
-  body.authenticated:has(#homeView.active) #homeView.active #homeLearningMap { grid-column: 1 / 7; }
-  body.authenticated:has(#homeView.active) #homeView.active .home-history { grid-column: 7 / -1; }
+  body.authenticated:has(#homeView.active) #homeView.active #homeLearningMap { grid-column: 1 / -1; }
+  body.authenticated:has(#homeView.active) #homeView.active .home-history { grid-column: 1 / -1; grid-row: 5; }
 }
 @media (max-width: 860px) {
   #englishView.active #englishProgress { grid-template-columns: repeat(2, minmax(0, 1fr)); }

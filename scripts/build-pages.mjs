@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,cpSync,mkdirSync,existsSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
-const build="2026.12.27.10";
+const build="2026.12.27.12";
 const rollback=false;
 const out=process.argv[2]||"pages-output";
 assert.match(out,/^pages-[a-z0-9-]+$/);
