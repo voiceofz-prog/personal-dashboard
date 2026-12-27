@@ -1,25 +1,152 @@
-body.authenticated .app-header {
-  min-height: 72px;
-  padding-block: 12px;
+html { scrollbar-gutter: stable; }
+
+body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) {
+  --blue: #284d42;
+  --blue-soft: #edf3ef;
+  --journal-gap: 16px;
+  --journal-inset: 20px;
+  --journal-padding: 24px;
+  --journal-radius: 16px;
+  --journal-title: 19px;
+  --journal-header: 72px;
+  --journal-divider: 24px;
+}
+
+body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .app-header {
+  min-height: var(--journal-header);
+  padding: 12px var(--journal-inset);
   gap: 12px;
 }
-body.authenticated .app-header > div:first-child { display: flex; align-items: center; }
-body.authenticated .app-header #pageTitle { font-size: 19px; }
-body.authenticated #homeView.active .panel { border-radius: 16px; }
-body.authenticated #homeView.active :is(.primary-action,.secondary-action) { font-size: 15px; }
-body.authenticated #homeView.active #homeAlerts { grid-row: 5; }
-@media (max-width: 1000px) {
-  body.authenticated #homeView.active #homeAlerts { grid-row: auto; }
+body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .app-header > div:first-child {
+  gap: var(--journal-divider);
+}
+body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) #pageTitle {
+  font-size: var(--journal-title);
+  line-height: 1.3;
+  padding-inline-start: var(--journal-divider);
+}
+body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .app-main {
+  padding: 0 var(--journal-inset) calc(var(--nav-height) + 40px + env(safe-area-inset-bottom));
+}
+body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .bottom-nav {
+  padding-inline: var(--journal-inset);
+}
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active { gap: var(--journal-gap); }
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active > .journal-intro {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 0 14px; min-height: 63px;
+}
+.journal-intro p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .02em;
+}
+.journal-intro p span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active > .panel {
+  padding: var(--journal-padding);
+  border-radius: var(--journal-radius);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active :is(.primary-action, .secondary-action, .danger-action) {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active .secondary-action {
+  background: #fff;
+  color: #344d40;
+  border-color: #78877f;
+}
+body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active .metric-card .value {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.6px;
+}
+body.authenticated:has(#homeView.active) #todayFocus, #englishView.active #englishFocus {
+  font-size: clamp(21px, 2.1vw, 28px);
+  line-height: 1.3;
+  max-width: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+body.authenticated:has(#homeView.active) #todayFocus { font-size: clamp(21px, 2.1vw, 26px); }
+body.authenticated:has(#homeView.active) .learning-map-clamp {
+  display: block;
+  overflow: visible;
+}
+#homeView.active .home-history #recentUpdates { gap: 14px; }
+#englishView.active > :is(#englishLearningMap, .disclosure-panel, .panel:has(#englishProgress)) {
+  grid-column: 1 / -1;
+}
+#englishView.active #englishProgress { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#englishView.active #englishProgressDetail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+#englishView.active #englishProgressDetail > * { min-width: 0; }
+#settingsView.active #syncStatus { font-size: 19px; line-height: 1.45; }
+#englishView.active > .panel:has(:is(#sentenceList, #mistakeCards, #warmupCards)) {
+  grid-column: 1 / -1;
+}
+#englishView.active :is(#sentenceList, #mistakeCards, #warmupCards) > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1001px) {
+  #englishView.active :is(#mistakeCards, #warmupCards) .card-text { max-width: 100ch; }
+  #englishView.active .learning-map-copy { max-width: 76ch; }
+}
+@media (min-width: 1001px) {
+  body.authenticated:has(#homeView.active) #homeView.active #homeLearningMap { grid-column: 1 / 7; }
+  body.authenticated:has(#homeView.active) #homeView.active .home-history { grid-column: 7 / -1; }
+}
+@media (max-width: 860px) {
+  #englishView.active #englishProgress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #englishView.active #englishProgressDetail { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  body.authenticated .app-header { min-height: 66px; }
-  body.authenticated .app-header #pageTitle { font-size: 17px; }
-  body.authenticated #homeView.active .panel { border-radius: 14px; }
+  body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) {
+    --journal-gap: 14px;
+    --journal-inset: 16px;
+    --journal-padding: 20px;
+    --journal-radius: 14px;
+    --journal-header: 66px;
+    --journal-title: 17px;
+    --journal-divider: 14px;
+  }
+  body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .bottom-nav { padding-inline: 12px; }
+  body.authenticated :is(#homeView, #fitnessView, #englishView, #settingsView).active > .journal-intro { padding-bottom: 8px; min-height: 57px; }
+  .journal-intro p { font-size: 14px; }
+  .journal-intro p span { font-size: 12px; }
+  body.authenticated:has(#homeView.active) #homeMetrics .value { font-size: 25px; }
+  body.authenticated:has(#fitnessView.active) .entry-link { font-size: 15px; }
 }
 @media (max-width: 360px) {
-  body.authenticated .app-header { gap: 6px; padding-inline: 12px; }
-  body.authenticated .app-header > div:first-child { gap: 8px; }
-  body.authenticated .app-header #pageTitle { padding-left: 8px; }
-  body.authenticated .app-header .fitness-wordmark { font-size: 21px; }
-  body.authenticated .app-header .status-pill { padding-inline: 5px; }
+  body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) { --journal-divider: 8px; }
+  body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .app-header { gap: 6px; padding-inline: 12px; }
+  body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .app-header .fitness-wordmark { font-size: 21px; }
+  body.authenticated:has(:is(#homeView, #fitnessView, #englishView, #settingsView).active) .app-header .status-pill { padding-inline: 5px; }
 }

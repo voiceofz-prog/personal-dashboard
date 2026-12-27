@@ -1,9 +1,14 @@
 {{head}}
 <body class="login-only">{{gate}}
   <header class="app-header"{{header}}
-  <main class="app-main" id="appMain" hidden>{{home}}
-    <section class="view" id="englishView">{{english}}
-    <section class="view" id="fitnessView" lang="zh-Hant">{{fitness}}
-    <section class="view" id="settingsView">{{settings}}
+  <main class="app-main" id="appMain" hidden>
+    <section class="view active" id="homeView" lang="zh-Hant">
+      <div class="journal-intro"><p>每日練習・今日手札<span>查看今日重點與最近紀錄。</span></p></div>{{home}}
+    <section class="view" id="englishView">
+      <div class="journal-intro" lang="zh-Hant"><p>每日練習・英語手札<span>先複習，再看學習進度。</span></p></div>{{english}}
+    <section class="view" id="fitnessView" lang="zh-Hant">
+      <div class="journal-intro fitness-identity"><p>每日練習・訓練手札<span>先看狀態，再記錄今天。</span></p>{{fitnessAction}}</div>{{fitness}}
+    <section class="view" id="settingsView">
+      <div class="journal-intro" lang="zh-Hant"><p>每日練習・設定手札<span>查看同步狀態與帳號設定。</span></p></div>{{settings}}
   </main>{{nav}}
   <script src="session-security.js"{{scripts}}

@@ -29,11 +29,15 @@ fn generate(source: &str, version: &str) -> Result<String, &'static str> {
         || !nav.contains("id=\"bottomNav\"") || !scripts.contains("src=\"dashboard.js\"") {
         return Err("incomplete source");
     }
+    let (_, home) = home.split_once("</div>").ok_or("Home identity")?;
+    let (_, action) = fitness.split_once("</p>").ok_or("Fitness identity")?;
+    let (action, fitness) = action.split_once("</div>").ok_or("Fitness action")?;
+    if !action.contains("href=\"#fitnessReportForm\"") { return Err("Fitness action"); }
     let mut html = TEMPLATE.to_owned();
     for (slot, content) in [
         ("head", head), ("gate", gate), ("header", header), ("home", home),
         ("english", english), ("fitness", fitness), ("settings", settings),
-        ("nav", nav), ("scripts", scripts),
+        ("fitnessAction", action), ("nav", nav), ("scripts", scripts),
     ] {
         html = html.replace(&format!("{{{{{slot}}}}}"), content.trim_end());
     }
